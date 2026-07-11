@@ -19,6 +19,7 @@
                surface "Posts" itself as a card. */}}
           {{ $candidates := where (where site.Pages "Type" "in" $mainSections) "Kind" "in" (slice "page" "section") }}
           {{ $candidates = where $candidates "Parent.Kind" "ne" "home" }}
+          {{ $candidates = sort $candidates "Date" "desc" }}
           {{ $pag := .Paginate (where $candidates "Params.hidden" "!=" true) }}
           {{ range $pag.Pages }}
             {{ partial "post_preview" . }}
